@@ -275,7 +275,17 @@
     if (!a || !b){ out.textContent = "Wähle Start- und Enddatum."; return; }
     let s = parse(a), e = parse(b);
     if (e < s) [s,e] = [e,s];
-    const off = offSet(state.country, state.region, [...new Set([s.getFullYear(), e.getFullYear()])]);
+    if (!ISO_RE.test(a) || !ISO_RE.test(b) || iso(parse(a)) !== a || iso(parse(b)) !== b) {
+      out.textContent = "Bitte gib zwei gültige Kalenderdaten ein."; return;
+    }
+    const years = [];
+    for (let y = s.getFullYear(); y <= e.getFullYear(); y++) {
+      if (!Object.prototype.hasOwnProperty.call(DATA.h, `${state.country}:${state.region || ""}:${y}`)) {
+        out.textContent = "Für diesen Zeitraum liegen keine vollständigen Feiertagsdaten vor. Bitte wähle Daten zwischen 2025 und 2030."; return;
+      }
+      years.push(y);
+    }
+    const off = offSet(state.country, state.region, years);
     let total = 0, work = 0, hol = 0, we = 0;
     for (let d = new Date(s); d <= e; d = add(d,1)){
       total++;

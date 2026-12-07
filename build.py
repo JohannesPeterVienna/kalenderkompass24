@@ -748,8 +748,8 @@ Samstage und Sonntage sind grau hinterlegt.</p>
 def build_workdays():
     a, b = date(CUR, 1, 1), date(CUR, 12, 31)
     tool = f"""<div class="planner" data-workdays>
-  <div class="row"><label class="range" style="flex:0 1 200px">Von<input type="date" name="from" value="{a.isoformat()}"></label>
-  <label class="range" style="flex:0 1 200px">Bis<input type="date" name="to" value="{b.isoformat()}"></label></div>
+  <div class="row"><label class="range" style="flex:0 1 200px">Von<input type="date" name="from" min="2025-01-01" max="2030-12-31" value="{a.isoformat()}"></label>
+  <label class="range" style="flex:0 1 200px">Bis<input type="date" name="to" min="2025-01-01" max="2030-12-31" value="{b.isoformat()}"></label></div>
   <div data-workdays-out style="margin-top:12px" aria-live="polite"><p class="plan-sum">Wähle zwei Daten.</p></div>
   <p class="fr-knoepfe no-print"><button class="btn ghost" type="button" data-share="link">Link kopieren</button><button class="btn ghost" type="button" data-share="text">Ergebnis kopieren</button></p>
   <p class="small muted" data-share-msg role="status"></p>
@@ -774,7 +774,7 @@ def build_workdays():
     assert date(CUR, 12, 25).weekday() >= 5 and date(CUR, 12, 26).weekday() >= 5
     # Kernaussagen der Beispiele (Text ist für 2027 formuliert)
     assert H.easter(CUR) + timedelta(1) <= date(CUR, 3, 31) and ex_by == ex_be - 1 and ex_mar_at > ex_mar_be, (ex_by, ex_be, ex_mar_at, ex_mar_be)
-    body = f"""<h2>Arbeitstage {CUR} im Überblick</h2>
+    body = f"""<p class="note">Der Rechner unterstützt 2025 bis 2030. Bei mehrjährigen Zeiträumen berücksichtigt er die Feiertage jedes eingeschlossenen Jahres. Ohne vollständige Daten wird kein Ergebnis ausgegeben.</p><h2>Arbeitstage {CUR} im Überblick</h2>
 <p>In Wien hat {CUR} {at} Arbeitstage von Montag bis Freitag. In Deutschland hängt die Zahl vom Bundesland ab: Am wenigsten Arbeitstage hat {CUR} {lo_n} mit {lo}, am meisten {hi_n} mit {hi}. Der Grund sind unterschiedlich viele Feiertage – zwischen 10 und 13 – und die Frage, ob sie auf ein Wochenende fallen.</p>
 <h2>Arbeitstage {CUR} pro Monat</h2>
 <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Monat</th><th scope="col">Wien</th><th scope="col">Bayern</th><th scope="col">Berlin</th></tr></thead><tbody>{rows}
