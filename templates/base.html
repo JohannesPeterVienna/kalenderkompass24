@@ -45,7 +45,7 @@ if(navigator.globalPrivacyControl===true){(window.adsbygoogle=window.adsbygoogle
 <main id="inhalt">
 {% block main %}{% endblock %}
 {% if slots %}<div class="wrap"><div class="ad ad--superbanner" data-ad="superbanner" aria-hidden="true"></div><div class="ad ad--mbanner" data-ad="mbanner" aria-hidden="true"></div></div>{% endif %}
-</main>
+{% if path in ['/', '/kalender-2027-zum-ausdrucken.html', '/urlaubsplaner.html', '/kalender-zum-ausdrucken.html'] %}<section class="wrap" data-print-card="kalenderkompass24"><h2>Für die Wand, die Familie oder das Team</h2><p>Wähle die passende Ausgabe für dein Bundesland. Ein Download enthält alle 25 Regionen Deutschlands und Österreichs.</p><p><small>ZIP · Einmaliger Downloadpreis inkl. USt. Nur mit österreichischer Rechnungsadresse.</small></p><p><a class="btn" href="https://www.adstern.com/druck.php?produkt=familienplaner&amp;lang=de">Familienplaner 2027 · 4,90 €</a></p><p><a class="btn" href="https://www.adstern.com/druck.php?produkt=wandkalender&amp;lang=de">Wandkalender 2027 · 2,90 €</a></p><p><a class="btn" href="https://www.adstern.com/druck.php?produkt=teamplan&amp;lang=de">Urlaubsplan 2027 fürs Team · 6,90 €</a></p></section>{% endif %}</main>
 <footer class="foot"><div class="wrap">
   <div>Kalenderkompass 24 – Feiertage, Brückentage und Urlaubsplanung für Österreich und Deutschland. Alle Angaben ohne Gewähr; Stand {{ updated }}.</div>
   <nav aria-label="Rechtliches"><a href="/about.html">Über uns</a><a href="/quellen-methodik.html">Quellen &amp; Methodik</a><a href="/imprint.html">Impressum</a><a href="/privacy.html">Datenschutz</a>{% if shop_live %}<a href="/shop.html">Shop</a>{% endif %}<button class="linkbtn" type="button" data-privacy-settings>Datenschutz-Einstellungen</button></nav>
